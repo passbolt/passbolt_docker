@@ -1,6 +1,6 @@
 services:
   db:
-    image: mariadb:10.11@sha256:0d0945c57f75b3a3b9ebe71aedaaad005fa5305054e8fca3d2e42a8c92b43b5e
+    image: mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738
     restart: unless-stopped
     environment:
       MYSQL_RANDOM_ROOT_PASSWORD: "true"
@@ -11,7 +11,7 @@ services:
       - database_volume:/var/lib/mysql
 
   passbolt:
-    image: passbolt/passbolt:latest-pro@sha256:0f76a01f2dae2fb08b3ae20c191acf91ecf0de8072d1c172d34d23d2dc0edbbd
+    image: passbolt/passbolt:latest-pro@sha256:e2eda73fd2fddbb559b91f150617d305b056f68875109f6e1008f4e53f64773f
     #Alternatively you can use rootless:
     #image: passbolt/passbolt:latest-pro-non-root
     restart: unless-stopped
