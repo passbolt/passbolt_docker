@@ -10,7 +10,7 @@ services:
       - database_volume:/var/lib/postgresql/data
 
   passbolt:
-    image: passbolt/passbolt:latest@sha256:a866a0c66db49ec6b222cab1dfd75c7e6accf09253a08e7117303b16908cee09
+    image: passbolt/passbolt:latest@sha256:9831ab62e03c1c5ce1450f7e3b7feb8d59f85965aea5fb82e32089534bf18ba3
     #Alternatively you can use rootless:
     #image: passbolt/passbolt:latest-ce-non-root
     restart: unless-stopped
