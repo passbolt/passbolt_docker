@@ -13,11 +13,10 @@ LABEL org.opencontainers.image.source="${API_REPOSITORY}"
 LABEL org.opencontainers.image.title=passbolt/passbolt
 LABEL org.opencontainers.image.url=https://passbolt.com
 
-ARG PASSBOLT_DISTRO="buster"
 ARG PASSBOLT_COMPONENT="stable"
 ARG PASSBOLT_FLAVOUR="ce"
-ARG PASSBOLT_SERVER_KEY="https://download.passbolt.com"
 ARG PASSBOLT_REPO_URL="https://download.passbolt.com"
+ARG PASSBOLT_REPO_KEY_URL="${PASSBOLT_REPO_URL}/pub.key"
 ARG PASSBOLT_REPO_KEY_PATH="/usr/share/keyrings/passbolt-repository.gpg"
 ARG PASSBOLT_SOURCES_LIST_PATH="/etc/apt/sources.list.d/passbolt.sources"
 
@@ -34,10 +33,10 @@ RUN apt-get update \
   ca-certificates \
   gnupg \
   curl \
-  && curl -s $PASSBOLT_SERVER_KEY/pub.key |\
+  && curl -s $PASSBOLT_REPO_KEY_URL |\
   gpg --dearmor | tee $PASSBOLT_REPO_KEY_PATH > /dev/null \
   && chmod 644 $PASSBOLT_REPO_KEY_PATH \
-  && echo -e "Types: deb \nURIs: $PASSBOLT_REPO_URL/$PASSBOLT_FLAVOUR/debian \nSuites: $PASSBOLT_DISTRO \nComponents: $PASSBOLT_COMPONENT \nSigned-By: $PASSBOLT_REPO_KEY_PATH" > $PASSBOLT_SOURCES_LIST_PATH \
+  && echo -e "Types: deb \nURIs: $PASSBOLT_REPO_URL/server/debian \nSuites: $(. /etc/os-release && echo $VERSION_CODENAME) \nComponents: $PASSBOLT_COMPONENT \nSigned-By: $PASSBOLT_REPO_KEY_PATH" > $PASSBOLT_SOURCES_LIST_PATH \
   && apt-get update \
   && DEBIAN_FRONTEND=non-interactive apt-get -y install --no-install-recommends \
   nginx \
