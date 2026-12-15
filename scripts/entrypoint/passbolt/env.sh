@@ -25,7 +25,8 @@ function secret_file_to_path() {
   local path="$2"
   if [ -f "$secret_file" ]; then
     mkdir -p "$(dirname "$path")"
-    ln -s "$secret_file" "$path"
+    # -n: if $path is already a symlink to a directory, replace the link instead of linking inside that directory
+    ln -sfn "$secret_file" "$path"
   fi
 }
 
