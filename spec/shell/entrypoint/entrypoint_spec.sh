@@ -39,7 +39,7 @@ Describe "secret_file_to_path function"
     
     When call secret_file_to_path 'PASSBOLT_GPG_SERVER_KEY_PUBLIC_FILE' '/etc/passbolt/gpg/serverkey.asc'
     The status should be success
-    The output should include "ln -s /tmp/public.key /etc/passbolt/gpg/serverkey.asc"
+    The output should include "ln -sfn /tmp/public.key /etc/passbolt/gpg/serverkey.asc"
   End
 
   function environment() {
